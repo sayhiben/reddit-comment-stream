@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './test',
-  testMatch: 'browser.spec.js',
+  testMatch: ['browser.spec.js', 'old-reddit-mobile.spec.js'],
   timeout: 45_000,
   expect: { timeout: 15_000 },
   fullyParallel: true,

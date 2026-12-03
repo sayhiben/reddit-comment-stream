@@ -10,13 +10,22 @@ const variants = [
   ['reddit-comment-stream-new', 'Reddit Comment Stream — New Reddit', ['reddit.com', 'www.reddit.com', 'new.reddit.com', 'sh.reddit.com', 'm.reddit.com']],
 ];
 await mkdir(new URL('../dist/', import.meta.url), { recursive: true });
-for (const [file, name, hosts] of variants) {
+const scripts = variants.map(([file, name, hosts]) => ({
+  file, name, hosts, version, entry: 'app.js',
+  description: 'Read all available Reddit comments newest first in a lightweight reader with threaded context.',
+}));
+scripts.push({
+  file: 'old-reddit-mobile', name: 'Old Reddit Mobile Layout', hosts: ['old.reddit.com'],
+  version: '1.0.0', entry: 'old-reddit-mobile.js',
+  description: 'Toggle a phone-friendly layout on old Reddit, including subreddit comment feeds.',
+});
+for (const { file, name, hosts, version, entry, description } of scripts) {
   const metadata = [
     '// ==UserScript==',
     `// @name         ${name}`,
     '// @namespace    https://github.com/sayhiben/reddit-comment-stream',
     `// @version      ${version}`,
-    '// @description  Read all available Reddit comments newest first in a lightweight reader with threaded context.',
+    `// @description  ${description}`,
     '// @author       sayhiben',
     '// @license      MIT',
     '// @homepageURL  https://github.com/sayhiben/reddit-comment-stream',
@@ -31,7 +40,7 @@ for (const [file, name, hosts] of variants) {
     '// ==/UserScript==',
   ].join('\n');
   const output = await build({
-    entryPoints: [fileURLToPath(new URL('../src/app.js', import.meta.url))],
+    entryPoints: [fileURLToPath(new URL(`../src/${entry}`, import.meta.url))],
     bundle: true, format: 'iife', target: ['chrome100', 'firefox102', 'safari15.4'],
     write: false, legalComments: 'none', charset: 'utf8',
     loader: { '.css': 'text' },
@@ -39,4 +48,4 @@ for (const [file, name, hosts] of variants) {
   await writeFile(new URL(`../dist/${file}.user.js`, import.meta.url), `${metadata}\n\n${output.outputFiles[0].text}`);
   await writeFile(new URL(`../dist/${file}.meta.js`, import.meta.url), `${metadata}\n`);
 }
-console.log(`Built ${variants.length} standalone userscripts (${version}).`);
+console.log(`Built ${scripts.length} standalone userscripts.`);

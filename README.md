@@ -10,6 +10,18 @@ Version **1.2.0** restores the **separate JSON reader**. It collects available c
 
 ## Install
 
+### Optional mobile layout for old Reddit
+
+**[Download Old Reddit Mobile Layout for iOS (ZIP)](https://github.com/sayhiben/reddit-comment-stream/releases/download/mobile-layout-v1.0.0/old-reddit-mobile-ios.zip)** · [Install with Tampermonkey](https://raw.githubusercontent.com/sayhiben/reddit-comment-stream/main/dist/old-reddit-mobile.user.js)
+
+This standalone stylesheet userscript works on old Reddit, including the [r/Seattle comments feed](https://old.reddit.com/r/Seattle/comments/). On iOS, extract the ZIP in Files, move `old-reddit-mobile.user.js` into your Userscripts directory, open the Userscripts popup in Safari, and reload old Reddit. You can install it alongside Comment Stream or use it on its own.
+
+Use **Mobile layout** above the old Reddit header to switch layouts. The first visit defaults to mobile layout on narrow screens. Old Reddit remembers your choice on subsequent pages in the same browser. Post titles and long links wrap, native context and moderation actions stay with each comment, and the subreddit sidebar appears below the feed. Switching off restores the original layout and viewport. The stylesheet is bundled and runs entirely in your browser.
+
+The viewport and sidebar treatment drew on [firzen13's old Reddit mobile style tweaks](https://github.com/firzen13/old-reddit-styles-tweaks). This script uses its own CSS.
+
+### Install Comment Stream
+
 Choose **one** setup:
 
 | Script / extension install | Download file | Where it runs |
@@ -98,7 +110,7 @@ See [compatibility and manual verification](docs/COMPATIBILITY.md) for the disti
 
 The large-thread fixture verifies global sorting and filtering across 2,505 comments while keeping rendered card counts bounded. Other tests cover context paging, cancellation, released readers, late post controls, and unchanged native comment nodes. These checks do not measure physical iPhone memory or certify against every browser memory limit.
 
-To prepare release downloads after building, run `python scripts/package-release.py` (Python 3, standard library only). It puts the three standalone scripts, the universal-only iOS ZIP, and SHA-256 checksums in `release/`. Upload those files as GitHub Release assets so the download links above serve attachments; keep raw install and metadata URLs available for extension installation and updates.
+To package release downloads after building, run `python scripts/package-release.py`. The `release/` directory contains the standalone scripts, separate single-script iOS ZIPs for Comment Stream and Old Reddit Mobile Layout, and SHA-256 checksums.
 
 ## License
 

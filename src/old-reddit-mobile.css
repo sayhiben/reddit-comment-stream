@@ -1,0 +1,120 @@
+/* Mounted only while the user has enabled the mobile layout. */
+html, body {
+  min-width: 0 !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body > .content, body > .side, #header {
+  box-sizing: border-box;
+  min-width: 0 !important;
+  max-width: 100%;
+}
+body > .content {
+  margin: 0 !important;
+  padding: 8px !important;
+  width: 100% !important;
+}
+/* Old Reddit puts the sidebar before the listing in the document. Keep its
+   search, subreddit links and moderation tools accessible after the listing. */
+body > .side {
+  order: 1;
+  float: none;
+  position: static !important;
+  width: auto !important;
+  margin: 12px 8px !important;
+}
+body > .footer-parent, body > .debuginfo { order: 2; }
+.side input, .side .spacer, .footer-parent .footer { box-sizing: border-box; max-width: 100%; }
+.footer-parent .footer { width: auto; white-space: normal; }
+.footer .col { margin: 4px; padding: 0 5px; }
+
+#header { height: auto !important; min-height: 0 !important; }
+#header-bottom-left, #header-bottom-right {
+  position: static !important;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+}
+#header-bottom-right { padding: 6px 8px; font-size: 13px; line-height: 1.9; }
+#header-img { max-width: 100%; height: auto; }
+#header .tabmenu {
+  display: flex;
+  overflow-x: auto;
+  margin: 4px 0 0;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+#header .tabmenu li { flex: none; margin: 0 2px; }
+#header .tabmenu a, .nav-buttons a {
+  display: inline-block;
+  padding: 8px;
+  font-size: 14px;
+}
+.content .menuarea, .content .pagename, .content .nextprev { white-space: normal; }
+.content :is(.sitetable, .thing, .entry, .usertext, .usertext-edit, .md) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.content :is(.tagline, .title, .parent, .md, .nextprev) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.content .thing.comment {
+  border-left: 2px solid #b9cdd2;
+  margin: 0 0 6px;
+  padding: 5px 0 5px 4px;
+}
+.comment .child, .comment .child .sitetable {
+  margin-left: 0 !important;
+  padding-left: 0;
+  border-left: 0;
+}
+/* A long branch should still leave room to read the innermost comment. */
+.comment .comment .comment .comment .comment .child .comment {
+  margin-left: 0;
+  padding-left: 0;
+  border-left-width: 0;
+}
+.content .thing .tagline { font-size: 13px; line-height: 1.65; }
+.content .thing .md { font-size: 16px; line-height: 1.5; }
+.content .thing .md p { margin: .45em 0; }
+.content .md :is(img, video, iframe), .content .thumbnail img { max-width: 100%; }
+.content .md :is(img, video) { height: auto; }
+.content .md pre, .content .md table { max-width: 100%; overflow-x: auto; }
+.content .md table { display: block; }
+.content .usertext textarea { box-sizing: border-box; width: 100%; max-width: 100%; font-size: 16px; }
+.content .flat-list.buttons { white-space: normal; line-height: 2.2; }
+.content .flat-list.buttons > li { white-space: nowrap; }
+.content .flat-list.buttons > li a { padding: 5px 3px; font-size: 13px; }
+.content .morecomments a, .content .deepthread a { padding-block: 5px; line-height: 2; }
+
+/* On /r/<sub>/comments/ each top-level listing item is a comment. Its
+   .parent line identifies the post; .entry contains the comment and actions.
+   Match the markup so pagination and query strings get the same layout. */
+body > .content > .sitetable > .thing.comment {
+  padding: 10px 6px 12px;
+  margin: 0;
+  border-left: 0;
+  border-bottom: 1px solid #b9cdd2;
+}
+.content > .sitetable > .comment > .parent {
+  margin: 0 0 5px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.content > .sitetable > .comment > .parent a.title {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: normal;
+}
+.content > .sitetable > .comment > .midcol { margin-inline: 0 6px; }
+.content > .sitetable > .comment > .entry { margin: 0; }
+.content .nav-buttons { margin: 12px 0; }
